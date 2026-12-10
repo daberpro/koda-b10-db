@@ -36,12 +36,12 @@ peminjaman {
     string id_peminjam  fk
 }
 
-buku        }o--|| kategori : " "
-kategori    }|--|| rak_buku : " "
+buku        }o--|| kategori : " one kategori to many buku "
+kategori    }|--|| rak_buku : " one rak_buku to many kategori "
 
-peminjaman  }|--|| peminjam : " "
-peminjaman  }|--|| petugas  : " "
-peminjaman  ||--|| buku     : " "
+peminjaman  }|--|| peminjam : " one peminjam to many peminjaman "
+peminjaman  }|--|| petugas  : " one petugas to many peminjaman "
+peminjaman  ||--|| buku     : " one buku to one peminjaman "
 
 ```
 
