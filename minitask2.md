@@ -14,6 +14,7 @@ transaction_history{
     int amount
     int balance_before
     int balance_after
+    date transaction_date
 }
 
 account {
@@ -21,7 +22,7 @@ account {
     string username
 }
 
-e_wallet    ||--o{  transaction_history : " "
-account     ||--||  e_wallet            : " "
+e_wallet    ||--o{  transaction_history : " transaksi dari dompet digital "
+account     ||--||  e_wallet            : " dompet dari akun "
 
 ```

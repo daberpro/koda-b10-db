@@ -6,6 +6,8 @@ buku{
     string id           pk
     string judul
     string id_kategori  fk
+    string penerbit
+    string penulis
 }
 
 kategori {
@@ -16,7 +18,7 @@ kategori {
 
 rak_buku {
     string id           pk
-    string lokasi_rak
+    string id_rak
 }
 
 petugas {
@@ -34,14 +36,16 @@ peminjaman {
     string id_petugas   fk
     string id_buku      fk
     string id_peminjam  fk
+    date tanggal_peminjaman
+    date tanggal_pengembalian
 }
 
-buku        }o--|| kategori : " one kategori to many buku "
-kategori    }|--|| rak_buku : " one rak_buku to many kategori "
+buku        }o--|| kategori : " kategori milik buku "
+kategori    }|--|| rak_buku : " kategori di rak buku "
 
-peminjaman  }|--|| peminjam : " one peminjam to many peminjaman "
-peminjaman  }|--|| petugas  : " one petugas to many peminjaman "
-peminjaman  ||--|| buku     : " one buku to one peminjaman "
+peminjaman  }o--|| peminjam : " peminjam dari peminjaman "
+peminjaman  }o--|| petugas  : " petugas penanggung jawab "
+peminjaman  |o--|| buku     : " buku yang dipinjam "
 
 ```
 
