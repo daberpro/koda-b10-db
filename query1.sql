@@ -44,8 +44,7 @@ WHERE lower(first_name) LIKE '%s';
 
 SELECT title, release_date, rating
 FROM movies 
-WHERE rating > 5.0 
-      AND rating < 7.0 
+WHERE rating BETWEEN 5.0 AND 7.0 
       AND extract(year FROM release_date) BETWEEN 2004 AND 2006;
 
 SELECT title, release_date, rating
