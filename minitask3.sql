@@ -1,4 +1,3 @@
-
 CREATE TABLE IF NOT EXISTS bookshelves(
   id UUID DEFAULT gen_random_uuid(),
   shelve_code VARCHAR(4) UNIQUE,
