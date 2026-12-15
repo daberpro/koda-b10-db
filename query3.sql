@@ -19,18 +19,18 @@ LIMIT 1;
 
 SELECT extract(year FROM m.release_date) AS release_year, COUNT(*) AS total_movies
 FROM movies m
-GROUP BY release_year
+GROUP BY extract(year FROM m.release_date)
 ORDER BY total_movies DESC
 LIMIT 1;
 
-SELECT a.first_name || ' ' || a.last_name AS "actor_name", 
+SELECT  m.title AS "movie_name", 
     string_agg(
-        m.title, 
+        a.first_name || ' ' || a.last_name, 
         ', '
-        ORDER BY m.title
-    ) AS "movies"
+        ORDER BY a.first_name, a.last_name
+    ) AS "actors"
 FROM movies m
 JOIN movies_actors ma ON m.id = ma.movie_id
 JOIN actors a ON ma.actor_id = a.id
-GROUP BY a.first_name, a.last_name;
+GROUP BY m.title;
 
